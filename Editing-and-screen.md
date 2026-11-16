@@ -61,7 +61,9 @@ does not start or stop AUTO and survives leaving and re-entering AUTO.
 Blank input does nothing. Commands such as `LIST`, `RUN`, `EDIT`, and `SAVE`
 still work while AUTO is active. `EVAL say "now"` explicitly executes Perl
 without storing it. `AUTO OFF` works as a new command; if a multiline entry
-is unfinished, Ctrl-C cancels it and ends AUTO.
+is unfinished, Ctrl-C or Ctrl-D cancels it and ends AUTO, retaining completed
+stored lines. Ctrl-D leaves AnteREPL running while AUTO is active. In plain
+terminal mode, use Ctrl-D on an empty physical input line.
 
 Single-line statements get an implicit final semicolon. An entry spanning
 several rows keeps its literal syntax and needs its own terminator:
@@ -119,6 +121,7 @@ or key reads. Short normal listings complete immediately.
 |---|---|
 | Arrows | Move through screen text |
 | Enter | Submit selected row or its grouped multiline entry |
+| Shift+Enter / Ctrl-N | Insert newline at cursor without submitting; Shift+Enter requires a distinct key sequence |
 | Insert | Toggle overwrite/insert |
 | Backspace / Delete | Remove characters |
 | Tab | Insert spaces to the next four-column tab stop |
@@ -129,8 +132,24 @@ or key reads. Short normal listings complete immediately.
 | Ctrl-U | Clear current row |
 | Ctrl-L | Redraw |
 | Ctrl-C | Cancel entry/end AUTO, or interrupt running Perl |
-| Ctrl-D | Exit if source is saved; otherwise report unsaved source |
+| Ctrl-D | End AUTO/cancel unfinished input; outside AUTO, exit only if source is saved |
 
 The session retains up to 5,000 rows. Long rows scroll horizontally instead
 of wrapping. Wide or combining Unicode characters can misalign the cursor.
 The screen is not saved between sessions; use `SAVE` for program source.
+
+## Insert a line while editing a block
+
+Move to the insertion point and press Shift+Enter or Ctrl-N. The row splits at
+the cursor, and both halves remain part of the same multiline entry. At the
+start or end of a row, this makes room for another line. It works even when
+the block is already complete, without running it. Enter still submits the
+whole group once its braces are closed, including from a row in the middle.
+Insert/overwrite mode continues to control subsequent typing.
+
+Some terminals send ordinary Enter for Shift+Enter, making them impossible
+for the app to distinguish. Use Ctrl-N, or configure Shift+Enter to send
+`ESC [ 13 ; 2 u` (CSI-u) or `ESC [ 27 ; 2 ; 13 ~` (xterm), without the spaces.
+AnteREPL recognizes these sequences but does not enable a terminal-wide keyboard
+protocol. These editing keys apply to screen mode, not `--plain` or a running
+program's STDIN input.

@@ -1,6 +1,7 @@
 # Command reference
 
-Commands are case-insensitive. Quote filenames and arguments containing
+Commands are case-insensitive except **EVAL**, which must be uppercase.
+Lowercase `eval` is Perl's keyword. Quote filenames and arguments containing
 spaces. Type `HELP` in AnteREPL for the complete offline reference, including
 screen keys, startup switches, defaults, and literal-input rules.
 
@@ -13,18 +14,25 @@ screen keys, startup switches, defaults, and literal-input rules.
 | `10: exact source` | Store one literal physical line |
 | `10` | Delete line 10 |
 | `AUTO [start [step]]` | Automatic numbering; default step 5, default start after highest number |
-| `AUTO OFF` | End AUTO; Ctrl-C during entry also ends it |
+| `AUTO OFF` | End AUTO; Ctrl-C or Ctrl-D during entry also ends it |
 | `AUTO ECHO ON` / `AUTO ECHO OFF` | Echo assigned numbered entries; OFF by default, independent of AUTO mode |
 | `: exact source` | Literal one-line entry during AUTO |
 | `RUN` | Evaluate the whole program in numeric order |
 | `EVAL code` | Execute Perl explicitly, including during AUTO |
 | `EVAL do { ... }` | Execute multiline blocks together without storing them |
+| `STORE [start [step]]` | Copy pending uppercase EVAL source into the program without running it again; append by 5 by default |
 | `? expression` | Evaluate in scalar context and display the result |
 | `DUMP expression` | Display with Data::Dumper, e.g. `dump \%ENV` |
 | `PEEK expression` | Inspect with Devel::Peek, e.g. `peek $FOO, 10` |
 
 Editing numbers range from 1 to 999999999. AUTO skips existing numbers;
 explicit numbered entries can replace them. Blank input does nothing.
+
+STORE skips occupied numbers, uses one UNDO step, and leaves AUTO unchanged.
+Single-line source gets a missing semicolon; multiline source stays literal.
+Successful STORE consumes the pending entry. A new EVAL replaces it; a failed
+EVAL or RESET clears it. Ordinary Perl calls leave it available. See
+[trying and keeping functions](Perl-workspace#try-a-function-and-keep-it).
 
 ## Listing and editing
 
@@ -45,7 +53,7 @@ explicit numbered entries can replace them. Blank input does nothing.
 | `CLS` | Clear display and retained screen rows; keep program ("VRAM"), variables, environment, and AUTO |
 | `NEW` / `CLEAR` | Clear source and its save filename; keep workspace |
 | `RESET` | Fresh workspace; keep source and process environment |
-| `STATUS` | Line count, save state, filename, and active AUTO next/step |
+| `STATUS` | Line count, save state, filename, active AUTO next/step, and pending EVAL source |
 
 LIST controls: Space pauses/resumes, S changes speed, Enter steps, and
 Q/Esc/Ctrl-C stops. Other typing/movement ends LIST and goes to the screen
@@ -97,7 +105,7 @@ unchanged. Values never undergo shell expansion. See
 | `HELP` | Complete built-in reference |
 | `QUIT` / `EXIT` | Exit if source saved, or refuse with an explanation |
 | `QUIT!` / `EXIT!` | Exit and discard unsaved source |
-| Ctrl-D | Exit if source saved |
+| Ctrl-D | End AUTO and cancel unfinished input; otherwise exit if source saved |
 
 `! cd` changes only the child shell. Use `%ENV` or ENV SET for environment
 changes that future child commands should inherit.

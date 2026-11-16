@@ -27,7 +27,7 @@ AUTO OFF
 
 The two Perl statements are stored quietly, with numbers assigned internally.
 They have not run yet. Use `AUTO ECHO ON` if you want numbered copies printed
-after each entry. `AUTO OFF` returns you to immediate execution. Ctrl-C
+after each entry. `AUTO OFF` returns you to immediate execution. Ctrl-C or Ctrl-D
 while entering text also ends AUTO and keeps the completed stored lines.
 
 Type `LIST`. The listing is:

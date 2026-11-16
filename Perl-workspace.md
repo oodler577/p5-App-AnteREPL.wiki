@@ -71,6 +71,25 @@ lexicals. Bracketed paste also groups the pasted text and waits for Enter.
 The terminal must support bracketed paste; the outer `do` block also works
 when pasting through a terminal that sends ordinary lines.
 
+Shift+Enter inserts a newline at the cursor without submitting the entry when
+your terminal reports it distinctly; Ctrl-N performs the same edit. Move up,
+split or edit rows, close the braces, then press Enter to run the complete
+group. See [screen keys](Editing-and-screen) for terminal compatibility.
+
+## EVAL versus Perl eval
+
+The AnteREPL command must be uppercase `EVAL`. Lowercase `eval` remains Perl's
+keyword, including exception catching and string evaluation:
+
+```perl
+eval { die "example\n" }; say "Caught: $@";
+eval 'say "string eval"';
+```
+
+Use `$@` in the same submitted entry, since the next REPL evaluation can change
+it. During AUTO, lowercase `eval` is stored like other Perl source; uppercase
+`EVAL` explicitly executes immediately. Other commands remain case-insensitive.
+
 ## Call a function from the stored program
 
 ```text
@@ -98,6 +117,42 @@ That definition persists in the workspace without becoming stored source.
 Use `LIST` or `EDIT` to revisit a definition that is in the stored program.
 Editing or deleting stored source does not alter the live function immediately;
 redefine it with another RUN, or use RESET to select a fresh workspace.
+
+## Try a function and keep it
+
+Live functions and numbered source are separate, but immediate code and RUN
+share the same Perl workspace. Try this:
+
+```text
+EVAL sub triple {
+    return 3 * shift;
+}
+say triple(14)
+10 say triple(7)
+RUN
+STORE
+SAVE functions.pl
+```
+
+The immediate call prints `42`, and RUN prints `21` using the live function.
+STORE then copies the EVAL definition into the numbered program. It does not
+execute the code again. The saved file now contains both the call and the
+definition, so a fresh LOAD/RUN can use the function too.
+
+STORE appends by 5 by default; `STORE 100 10` chooses the start and increment.
+Occupied numbers are skipped. Each physical source line gets a number, with
+comments and indentation retained. Single-line entries get a missing final
+semicolon; multiline entries stay literal, so include required terminators.
+
+Ordinary Perl calls, LIST, and RUN leave the pending EVAL source available.
+STATUS reports it. Another uppercase EVAL replaces it; a failed EVAL or RESET
+clears it. Successful STORE consumes it to prevent accidental duplicate copies.
+A failed STORE keeps it so you can retry with different numbering.
+
+STORE is one UNDO operation and does not change AUTO. UNDO removes the stored
+copy but leaves the live function callable. SAVE persists source, not runtime
+values or dependencies on other unstored functions. Use LIST or EDIT to revise
+the saved definition; RUN applies its new definition to the live workspace.
 
 ## Inspect values and their internals
 

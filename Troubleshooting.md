@@ -14,7 +14,7 @@ missing final semicolon on a stored statement; it does not invent quotes.
 
 ## My input is being stored instead of executed
 
-AUTO is active. Type `AUTO OFF` at a fresh entry, or press Ctrl-C to cancel an
+AUTO is active. Type `AUTO OFF` at a fresh entry, or press Ctrl-C/Ctrl-D to cancel an
 unfinished entry and leave AUTO. `STATUS` reports the next number and step.
 `EVAL code` can execute immediately while AUTO remains on.
 
