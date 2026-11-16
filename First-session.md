@@ -1,8 +1,7 @@
 # Your first session
 
 Start `anterepl`. There is no `READY>` prompt. Type on the blank row below
-the banner. The examples below show **input** separately from output; when
-AUTO echoes assigned numbers, do not type those echoes again.
+the banner. The examples below show **input** separately from output.
 
 ## Run a line immediately
 
@@ -26,8 +25,9 @@ say "there!"
 AUTO OFF
 ```
 
-The two Perl statements are stored and echoed with their assigned numbers.
-They have not run yet. `AUTO OFF` returns you to immediate execution. Ctrl-C
+The two Perl statements are stored quietly, with numbers assigned internally.
+They have not run yet. Use `AUTO ECHO ON` if you want numbered copies printed
+after each entry. `AUTO OFF` returns you to immediate execution. Ctrl-C
 while entering text also ends AUTO and keeps the completed stored lines.
 
 Type `LIST`. The listing is:

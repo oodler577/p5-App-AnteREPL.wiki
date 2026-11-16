@@ -48,6 +48,57 @@ or syntax it cannot recognize reliably, use `EDIT` or exact numbered source.
 In AUTO, completed multiline entries are stored instead of executed and retain
 their own semicolons. See [AUTO entry](Editing-and-screen).
 
+## Execute several blocks without storing them
+
+With AUTO off, type or paste a `do { ... }` entry. To keep AUTO active, prefix
+the entry with `EVAL`:
+
+```perl
+EVAL do {
+    my $total = 0;
+    for my $n (1 .. 3) {
+        $total += $n;
+    }
+    if ($total > 0) {
+        say $total;
+    }
+};
+```
+
+This prints `6` and leaves the stored program untouched. The enclosing block
+keeps line-by-line typing in one evaluation and lets its statements share
+lexicals. Bracketed paste also groups the pasted text and waits for Enter.
+The terminal must support bracketed paste; the outer `do` block also works
+when pasting through a terminal that sends ordinary lines.
+
+## Call a function from the stored program
+
+```text
+10 sub twice { return 2 * shift }
+RUN
+say twice(21)
+```
+
+This prints `42`. `RUN` evaluates the stored source and defines its named
+subroutines in the same workspace as immediate input. It also executes every
+other top-level statement in the program. Merely storing or loading a
+definition does not make it callable; run it first. During AUTO, use
+`EVAL say twice(21)` for an immediate call.
+
+You can also define a multiline subroutine directly with AUTO off:
+
+```perl
+sub plus_one {
+    return 1 + shift;
+}
+say plus_one(41)
+```
+
+That definition persists in the workspace without becoming stored source.
+Use `LIST` or `EDIT` to revisit a definition that is in the stored program.
+Editing or deleting stored source does not alter the live function immediately;
+redefine it with another RUN, or use RESET to select a fresh workspace.
+
 ## Inspect values and their internals
 
 ```perl
@@ -93,6 +144,7 @@ EVAL is also how you execute a line immediately without storing it.
 | Command | Source program | Package variables/functions | `%ENV` |
 |---|---|---|---|
 | `RUN` | Retained | Shared and possibly changed by source | Shared |
+| `CLS` | Retained | Retained | Retained |
 | `NEW` / `CLEAR` | Cleared after unsaved-source check | Retained | Retained |
 | `RESET` | Retained | Switch to a fresh workspace | Retained |
 | `ENV RESET` | Retained | Retained | Restore startup environment |

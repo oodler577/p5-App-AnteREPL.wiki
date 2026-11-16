@@ -14,9 +14,11 @@ screen keys, startup switches, defaults, and literal-input rules.
 | `10` | Delete line 10 |
 | `AUTO [start [step]]` | Automatic numbering; default step 5, default start after highest number |
 | `AUTO OFF` | End AUTO; Ctrl-C during entry also ends it |
+| `AUTO ECHO ON` / `AUTO ECHO OFF` | Echo assigned numbered entries; OFF by default, independent of AUTO mode |
 | `: exact source` | Literal one-line entry during AUTO |
 | `RUN` | Evaluate the whole program in numeric order |
 | `EVAL code` | Execute Perl explicitly, including during AUTO |
+| `EVAL do { ... }` | Execute multiline blocks together without storing them |
 | `? expression` | Evaluate in scalar context and display the result |
 | `DUMP expression` | Display with Data::Dumper, e.g. `dump \%ENV` |
 | `PEEK expression` | Inspect with Devel::Peek, e.g. `peek $FOO, 10` |
@@ -40,6 +42,7 @@ explicit numbered entries can replace them. Blank input does nothing.
 | `RENUM [start [step]]` | Renumber, default start 10 and step 10 |
 | `REORDER [start [step]]` | Alias for RENUM |
 | `UNDO` | Reverse a source edit; up to 50 retained |
+| `CLS` | Clear display and retained screen rows; keep program ("VRAM"), variables, environment, and AUTO |
 | `NEW` / `CLEAR` | Clear source and its save filename; keep workspace |
 | `RESET` | Fresh workspace; keep source and process environment |
 | `STATUS` | Line count, save state, filename, and active AUTO next/step |

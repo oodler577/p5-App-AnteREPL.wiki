@@ -36,6 +36,12 @@ Use PageUp/PageDown or Ctrl-Home to navigate retained rows. Esc/Ctrl-End returns
 to a fresh input row. For a long program, use `LIST PAUSE`, `LIST SLOW`, or a
 range. The screen retains up to 5,000 rows in the current session only.
 
+## Clear the screen without losing my program
+
+Use `CLS`. It clears the display and retained screen rows while keeping the
+program ("VRAM"), live variables, `%ENV`, AUTO, and source undo. `LIST` shows
+the stored source again. `CLEAR`/`NEW` erase source; Ctrl-L only redraws.
+
 ## A variable seems to disappear between inputs
 
 `my` is lexical to one evaluation. Use `$x = ...` or `our $x = ...` for a value

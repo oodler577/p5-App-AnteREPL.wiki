@@ -19,6 +19,26 @@ does not become extra source indentation when you resubmit a listed row.
 You can edit other output too. Enter submits its text using the same command
 rules as fresh input. Be deliberate about which row you submit.
 
+## Clear the screen and keep "VRAM"
+
+Type `CLS`. The display becomes blank and the cursor returns to the top left.
+The in-memory program ("VRAM"), live Perl variables, `%ENV`, AUTO settings,
+save filename, unsaved status, and source undo are all preserved.
+
+```text
+10 say "still here"
+CLS
+LIST
+10 say "still here";
+RUN
+still here
+```
+
+CLS also removes retained screen rows, so PageUp cannot recover old output.
+Use `LIST` to display your program again. `CLEAR`/`NEW` erase the program;
+Ctrl-L redraws the existing display. In plain mode, CLS clears an ANSI-capable
+terminal; it produces no output when redirected, piped, or using `TERM=dumb`.
+
 ## AUTO entry
 
 | Command | Where new source goes |
@@ -27,10 +47,16 @@ rules as fresh input. Be deliberate about which row you submit.
 | `AUTO 100` | Start at 100; step by 5 |
 | `AUTO 100 20` | Start at 100; step by 20 |
 | `AUTO OFF` | Return to immediate execution |
+| `AUTO ECHO ON` / `AUTO ECHO OFF` | Enable/disable numbered copies after storing; default OFF |
 
 Occupied numbers are skipped. AUTO does not silently overwrite them. To
 replace an existing line, submit an explicitly numbered entry. `STATUS`
 shows the next automatic number and increment.
+
+AUTO stores quietly by default: your input stays visible, but no second,
+numbered copy is printed. `LIST` shows the assigned numbers. `AUTO ECHO ON`
+enables those copies, and `AUTO ECHO OFF` disables them. This session preference
+does not start or stop AUTO and survives leaving and re-entering AUTO.
 
 Blank input does nothing. Commands such as `LIST`, `RUN`, `EDIT`, and `SAVE`
 still work while AUTO is active. `EVAL say "now"` explicitly executes Perl
