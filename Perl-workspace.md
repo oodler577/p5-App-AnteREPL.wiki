@@ -124,6 +124,7 @@ Live functions and numbered source are separate, but immediate code and RUN
 share the same Perl workspace. Try this:
 
 ```text
+AUTO OFF
 EVAL sub triple {
     return 3 * shift;
 }
@@ -133,6 +134,12 @@ RUN
 STORE
 SAVE functions.pl
 ```
+
+Press ordinary Enter after `}` to complete the definition. It prints nothing
+on success; the next blank row accepts a new entry. EVAL leaves AUTO active
+if it was already on, so this example starts with `AUTO OFF`. Otherwise
+`say triple(14)` would be stored quietly rather than print its result. `STATUS`
+shows whether AUTO is active and whether the EVAL source is ready for STORE.
 
 The immediate call prints `42`, and RUN prints `21` using the live function.
 STORE then copies the EVAL definition into the numbered program. It does not

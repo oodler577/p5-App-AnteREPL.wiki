@@ -24,6 +24,22 @@ A quote or delimiter is still open. Complete it, or press Ctrl-C to cancel.
 Delimiter detection is deliberately limited. For exact source or heredocs,
 use `EDIT`, `10: exact source`, or AUTO's `: exact source` form.
 
+## My EVAL function definition seems to stay open
+
+Press ordinary Enter after the closing `}`. Shift+Enter/Ctrl-N inserts a new
+line without submitting. A successful definition produces no output.
+
+If the next command also produces no output, try `STATUS`. EVAL leaves AUTO
+active when it was already on; an ordinary call such as `say triple(14)` is
+then stored quietly. Use `AUTO OFF` and try the call again. This keeps the
+completed function and pending STORE source intact.
+
+If STATUS itself is absorbed into the entry, press Ctrl-C to cancel, then try
+the definition on one line: `EVAL sub triple { return 3 * shift; }`. If the
+multiline form still fails, include the terminal, Perl version, and exact
+screen text in a report; the closing-brace workflow is covered by terminal
+tests on Linux, but native Windows remains unverified.
+
 ## Editing a LIST row did not change my program
 
 Press Enter while on the edited row. Until submission, only the screen text
