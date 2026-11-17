@@ -138,6 +138,7 @@ or key reads. Short normal listings complete immediately.
 | Key | Action |
 |---|---|
 | Arrows | Move through screen text |
+| Left at row start | Move to the end of the previous row; stop at the oldest retained row |
 | Enter | Submit selected row or its grouped multiline entry |
 | Shift+Enter / Ctrl-N | Insert newline at cursor without submitting; Shift+Enter requires a distinct key sequence |
 | Insert | Toggle insert/overwrite; insertion is the default |
@@ -153,7 +154,9 @@ or key reads. Short normal listings complete immediately.
 | Ctrl-D | End AUTO/cancel unfinished input; outside AUTO, exit only if source is saved |
 
 The session retains up to 5,000 rows. Long rows scroll horizontally instead
-of wrapping. Wide or combining Unicode characters can misalign the cursor.
+of wrapping. Left crosses row boundaries one at a time, including empty rows,
+and scrolls the view when needed. Wide or combining Unicode characters can
+misalign the cursor.
 The screen is not saved between sessions; use `SAVE` for program source.
 
 ## Insert a line while editing a block
