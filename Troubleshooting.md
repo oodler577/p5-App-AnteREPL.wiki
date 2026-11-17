@@ -44,7 +44,14 @@ tests on Linux, but native Windows remains unverified.
 
 Press Enter while on the edited row. Until submission, only the screen text
 has changed. `LIST` then shows what is actually stored. Insert toggles between
-overwrite and insertion; overwrite is the default.
+overwrite and insertion; insertion is the default.
+
+## Rerunning an earlier command
+
+Move up to it, edit, and press Enter. The new result replaces that entry's
+previous output directly underneath it, clearing any leftover result rows.
+The cursor stays below the new result. Later commands remain on screen;
+Esc/Ctrl-End returns to the bottom. This does not undo earlier Perl side effects.
 
 ## Output scrolled away
 

@@ -12,12 +12,29 @@ a command from shell history.
 4. Press Enter on that row.
 5. Type `RUN` to try the updated program.
 
-Typing overwrites by default, like the C64 screen editor. Press Insert if you
-want inserted characters to move later text right. LIST's alignment padding
+Typing inserts by default, including when you move up to edit an earlier row.
+Press Insert to toggle overwrite mode. LIST's alignment padding
 does not become extra source indentation when you resubmit a listed row.
 
 You can edit other output too. Enter submits its text using the same command
 rules as fresh input. Be deliberate about which row you submit.
+
+## Rerun an earlier entry
+
+Move up to an earlier command, edit it, and press Enter. Its result replaces
+the previous output immediately below that entry. For example, change
+`say triple(14)` to `say triple(3)` and the `42` underneath becomes `9`.
+Repeated reruns do not accumulate result lines at the bottom.
+
+Shorter results remove leftover old output; a silent rerun removes its old
+result entirely. Later entries and their output remain intact. The cursor
+stays immediately below the new result, ready for another command. Esc or
+Ctrl-End takes you to a fresh row at the bottom.
+
+For multiline entries, output goes below the whole group, even when you
+submit from the middle. Errors, LIST output, and program input prompts use
+the same placement. This only replaces displayed results: executing Perl
+again still repeats its side effects. Plain mode is unchanged.
 
 ## Clear the screen and keep "VRAM"
 
@@ -122,7 +139,7 @@ or key reads. Short normal listings complete immediately.
 | Arrows | Move through screen text |
 | Enter | Submit selected row or its grouped multiline entry |
 | Shift+Enter / Ctrl-N | Insert newline at cursor without submitting; Shift+Enter requires a distinct key sequence |
-| Insert | Toggle overwrite/insert |
+| Insert | Toggle insert/overwrite; insertion is the default |
 | Backspace / Delete | Remove characters |
 | Tab | Insert spaces to the next four-column tab stop |
 | Home / End | Start/end of current row |
