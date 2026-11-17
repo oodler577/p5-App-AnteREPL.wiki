@@ -27,9 +27,10 @@ the previous output immediately below that entry. For example, change
 Repeated reruns do not accumulate result lines at the bottom.
 
 Shorter results remove leftover old output; a silent rerun removes its old
-result entirely. Later entries and their output remain intact. The cursor
-stays immediately below the new result, ready for another command. Esc or
-Ctrl-End takes you to a fresh row at the bottom.
+result entirely. Later entries and their output remain intact, without an
+added blank spacer. The cursor stays immediately below the new result, at
+the start of the following entry if one exists. Esc or Ctrl-End takes you
+to a fresh row at the bottom. Blank lines deliberately printed by Perl remain.
 
 For multiline entries, output goes below the whole group, even when you
 submit from the middle. Errors, LIST output, and program input prompts use

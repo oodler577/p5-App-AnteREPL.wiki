@@ -50,8 +50,10 @@ overwrite and insertion; insertion is the default.
 
 Move up to it, edit, and press Enter. The new result replaces that entry's
 previous output directly underneath it, clearing any leftover result rows.
-The cursor stays below the new result. Later commands remain on screen;
-Esc/Ctrl-End returns to the bottom. This does not undo earlier Perl side effects.
+The cursor stays below the new result, at the start of the following command
+if one exists. No blank spacer is inserted. Later commands remain on screen;
+Esc/Ctrl-End returns to fresh input at the bottom. Blank lines printed by Perl
+remain. This does not undo earlier Perl side effects.
 
 ## Output scrolled away
 
