@@ -20,7 +20,7 @@ screen keys, startup switches, defaults, and literal-input rules.
 | `RUN` | Evaluate the whole program in numeric order |
 | `EVAL code` | Execute Perl explicitly, including during AUTO |
 | `EVAL do { ... }` | Execute multiline blocks together without storing them |
-| `STORE [start [step]]` | Copy pending uppercase EVAL source into the program without running it again; append by 5 by default |
+| `EVAL sub name { ... }` | Define a function in the current session's symbol table without storing its source |
 | `? expression` | Evaluate in scalar context and display the result |
 | `DUMP expression` | Display with Data::Dumper, e.g. `dump \%ENV` |
 | `PEEK expression` | Inspect with Devel::Peek, e.g. `peek $FOO, 10` |
@@ -28,11 +28,8 @@ screen keys, startup switches, defaults, and literal-input rules.
 Editing numbers range from 1 to 999999999. AUTO skips existing numbers;
 explicit numbered entries can replace them. Blank input does nothing.
 
-STORE skips occupied numbers, uses one UNDO step, and leaves AUTO unchanged.
-Single-line source gets a missing semicolon; multiline source stays literal.
-Successful STORE consumes the pending entry. A new EVAL replaces it; a failed
-EVAL or RESET clears it. Ordinary Perl calls leave it available. See
-[trying and keeping functions](Perl-workspace#try-a-function-and-keep-it).
+Session functions are callable by immediate code and RUN. They do not enter
+LIST or SAVE. See [session-only functions](Perl-workspace#session-only-functions).
 
 ## Listing and editing
 
@@ -53,7 +50,7 @@ EVAL or RESET clears it. Ordinary Perl calls leave it available. See
 | `CLS` | Clear display and retained screen rows; keep program ("VRAM"), variables, environment, and AUTO |
 | `NEW` / `CLEAR` | Clear source and its save filename; keep workspace |
 | `RESET` | Fresh workspace; keep source and process environment |
-| `STATUS` | Line count, save state, filename, active AUTO next/step, and pending EVAL source |
+| `STATUS` | Line count, save state, filename, and active AUTO next/step |
 
 LIST controls: Space pauses/resumes, S changes speed, Enter steps, and
 Q/Esc/Ctrl-C stops. Other typing/movement ends LIST and goes to the screen

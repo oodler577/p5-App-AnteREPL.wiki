@@ -118,10 +118,9 @@ Use `LIST` or `EDIT` to revisit a definition that is in the stored program.
 Editing or deleting stored source does not alter the live function immediately;
 redefine it with another RUN, or use RESET to select a fresh workspace.
 
-## Try a function and keep it
+## Session-only functions
 
-Live functions and numbered source are separate, but immediate code and RUN
-share the same Perl workspace. Try this:
+Define a named function directly in the current REPL workspace's symbol table:
 
 ```text
 AUTO OFF
@@ -129,37 +128,25 @@ EVAL sub triple {
     return 3 * shift;
 }
 say triple(14)
-10 say triple(7)
-RUN
-STORE
-SAVE functions.pl
 ```
 
-Press ordinary Enter after `}` to complete the definition. It prints nothing
-on success; the next blank row accepts a new entry. EVAL leaves AUTO active
-if it was already on, so this example starts with `AUTO OFF`. Otherwise
-`say triple(14)` would be stored quietly rather than print its result. `STATUS`
-shows whether AUTO is active and whether the EVAL source is ready for STORE.
+Press ordinary Enter after `}`. The definition produces no output; the next
+entry calls it and prints `42`. EVAL also works during AUTO, but does not turn
+AUTO off. Use `? triple(14)` to call it immediately while AUTO remains active.
 
-The immediate call prints `42`, and RUN prints `21` using the live function.
-STORE then copies the EVAL definition into the numbered program. It does not
-execute the code again. The saved file now contains both the call and the
-definition, so a fresh LOAD/RUN can use the function too.
+The function lives in this Perl process and is callable from immediate code
+and RUN. Its definition does not enter the numbered program, LIST, or SAVE.
+Here "session-only" means a normal named subroutine in the workspace package,
+not Perl's `local` keyword or a lexical `my sub`.
 
-STORE appends by 5 by default; `STORE 100 10` chooses the start and increment.
-Occupied numbers are skipped. Each physical source line gets a number, with
-comments and indentation retained. Single-line entries get a missing final
-semicolon; multiline entries stay literal, so include required terminators.
+CLS and NEW/CLEAR retain live functions. RESET selects a fresh workspace where
+the function is no longer defined. Saving a program that calls a session-only
+function does not save that function's definition with it.
 
-Ordinary Perl calls, LIST, and RUN leave the pending EVAL source available.
-STATUS reports it. Another uppercase EVAL replaces it; a failed EVAL or RESET
-clears it. Successful STORE consumes it to prevent accidental duplicate copies.
-A failed STORE keeps it so you can retry with different numbering.
-
-STORE is one UNDO operation and does not change AUTO. UNDO removes the stored
-copy but leaves the live function callable. SAVE persists source, not runtime
-values or dependencies on other unstored functions. Use LIST or EDIT to revise
-the saved definition; RUN applies its new definition to the live workspace.
+If you deliberately want a definition in a saved program, enter its source
+through numbered lines, AUTO, or EDIT and then SAVE. The experimental STORE
+command and pending EVAL source buffer have been removed; evaluating a function
+never automatically copies its source into the program.
 
 ## Inspect values and their internals
 

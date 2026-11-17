@@ -32,7 +32,7 @@ line without submitting. A successful definition produces no output.
 If the next command also produces no output, try `STATUS`. EVAL leaves AUTO
 active when it was already on; an ordinary call such as `say triple(14)` is
 then stored quietly. Use `AUTO OFF` and try the call again. This keeps the
-completed function and pending STORE source intact.
+completed function intact.
 
 If STATUS itself is absorbed into the entry, press Ctrl-C to cancel, then try
 the definition on one line: `EVAL sub triple { return 3 * shift; }`. If the
