@@ -148,6 +148,58 @@ through numbered lines, AUTO, or EDIT and then SAVE. The experimental STORE
 command and pending EVAL source buffer have been removed; evaluating a function
 never automatically copies its source into the program.
 
+## List available functions
+
+Type `FUNCTIONS` (or `functions`) to list defined function names in the current
+workspace, one per line in alphabetical order:
+
+```text
+FUNCTIONS
+triple
+```
+
+This reads the live symbol table. It includes imported functions and aliases
+in the workspace, and functions installed by `RUN`. It excludes other packages,
+forward declarations without a body, and anonymous functions held only in
+variables. Stored definitions do not appear until you run them. The command
+takes no arguments and also works during AUTO without storing or running source.
+
+An empty workspace reports `No functions defined in this workspace.` After
+`RESET`, the list starts empty even when the numbered program is retained.
+`LIST` continues to show the numbered source; `FUNCTIONS` shows live names.
+
+## Redefine a function
+
+Defining a named subroutine again replaces the function used by subsequent
+calls and prints Perl's usual warning by default. There is no confirmation:
+
+```text
+EVAL sub triple { return 4 * shift; }
+Subroutine triple redefined at BASIC_PERL_prompt line 1.
+EVAL say triple(14)
+56
+```
+
+An existing code reference, such as `$old = \&triple`, still calls the previous
+body. A later `\&triple` gets the replacement. Normal Perl warning controls
+apply, including `no warnings 'redefine'` within the submitted entry.
+
+Code outside the sub body runs once each time you submit the entry:
+
+```text
+EVAL do {
+    $setups++;
+    sub twice { return 2 * shift; }
+    say "Setup $setups";
+}
+EVAL say twice(21)
+```
+
+The first entry prints `Setup 1`; the second prints `42` without rerunning the
+setup. Named subroutines are installed at compile time. Evaluation is not
+transactional: a later runtime exception does not undo their definitions or
+other side effects already performed.
+
 ## Inspect values and their internals
 
 ```perl

@@ -21,6 +21,7 @@ screen keys, startup switches, defaults, and literal-input rules.
 | `EVAL code` | Execute Perl explicitly, including during AUTO |
 | `EVAL do { ... }` | Execute multiline blocks together without storing them |
 | `EVAL sub name { ... }` | Define a function in the current session's symbol table without storing its source |
+| `FUNCTIONS` | List defined functions alphabetically in the current workspace, including imports; takes no arguments |
 | `? expression` | Evaluate in scalar context and display the result |
 | `DUMP expression` | Display with Data::Dumper, e.g. `dump \%ENV` |
 | `PEEK expression` | Inspect with Devel::Peek, e.g. `peek $FOO, 10` |
@@ -29,7 +30,12 @@ Editing numbers range from 1 to 999999999. AUTO skips existing numbers;
 explicit numbered entries can replace them. Blank input does nothing.
 
 Session functions are callable by immediate code and RUN. They do not enter
-LIST or SAVE. See [session-only functions](Perl-workspace#session-only-functions).
+LIST or SAVE. Redefining a named subroutine replaces it with Perl's usual
+warning and no confirmation prompt. Existing code references keep the old body.
+FUNCTIONS also works during AUTO and lists only live names, excluding other
+packages and forward declarations without a body. See
+[session-only functions](Perl-workspace#session-only-functions) and
+[listing functions](Perl-workspace#list-available-functions).
 
 ## Listing and editing
 
