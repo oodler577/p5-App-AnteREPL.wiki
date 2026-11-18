@@ -34,6 +34,7 @@ in its own notebook. See [screen resizing, explained simply](Editing-and-screen)
 - [Work with persistent values, multiline structures, dump, and peek](Perl-workspace)
 - [Look up a command, alias, or keyboard control](Command-reference)
 - [Review command shortcuts and immediate definition shorthand](Shortcuts-and-shorthand)
+- [Work through the human QA/QC session](Human-QAQC)
 - [Resolve common surprises](Troubleshooting)
 
 The complete offline reference is available with `HELP`, `anterepl --help`,

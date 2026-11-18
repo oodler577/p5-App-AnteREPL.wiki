@@ -9,6 +9,7 @@
 - [Perl workspace](Perl-workspace)
 - [Command reference](Command-reference)
 - [Shortcuts and shorthand](Shortcuts-and-shorthand)
+- [Human QA/QC](Human-QAQC)
 - [Troubleshooting](Troubleshooting)
 
 [Source](https://github.com/oodler577/p5-App-AnteREPL) ·
