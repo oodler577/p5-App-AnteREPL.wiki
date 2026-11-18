@@ -160,8 +160,8 @@ bareword error matches a command, AnteREPL replaces that interpreter error with
 a hint: `cls` gives `REPL commands must be uppercase; try, "CLS".` It does not
 run CLS automatically. Valid keywords such as `eval` and `chdir`, defined
 functions, and their normal errors retain Perl's meaning. Immediate destination
-lists require an equals-and-space marker and have a separate
-[shorthand grammar](Shortcuts-and-shorthand). Unmarked expressions stay Perl. During AUTO,
+lists have a separate [shorthand grammar](Shortcuts-and-shorthand). EVAL always
+takes literal Perl. During AUTO,
 ordinary Perl is stored as source; errors in stored programs retain numbered locations.
 Use `AUTO OFF`, Ctrl-C, or Ctrl-D to end AUTO; `auto off` is not a command.
 Environment names and values keep their case: `ENV set` reads the variable
@@ -185,10 +185,10 @@ use an explicit forced form there. Full-length commands retain their prior rules
 
 ## Real Perl looks like shorthand
 
-Only an explicit equals-and-space marker enters the shorthand grammar:
-`E = s triple return 3 * shift` defines a function. Without the marker,
-`E s triple return 3 * shift` is Perl's substitution with `t` as delimiter.
-Normal quotes, q/qq/qw, substitutions, and function calls need no mode switch.
-`=word` without a space remains Perl/POD syntax. Native quote operators also
-work as values inside marked lists; quote literal operator names such as
+E reserves the five spaced tags s/a/ar/h/hr for definitions:
+`E s triple return 3 * shift` defines a function. EVAL always evaluates literal
+Perl: type `EVAL s /old/new/` for a spaced substitution or `EVAL ar "value"`
+for a function whose name matches a tag. Bare Perl keywords and existing
+functions retain their normal meaning. Native quote operators also
+work as values inside shorthand lists; quote literal operator names such as
 `"q", "s"` when next to delimiters.

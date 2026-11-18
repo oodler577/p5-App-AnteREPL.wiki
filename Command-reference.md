@@ -9,8 +9,9 @@ Lowercase `eval` is Perl's keyword. Quote filenames and arguments containing
 spaces. Type `HELP` in AnteREPL for the complete offline reference, including
 screen keys, startup switches, defaults, and literal-input rules.
 
-Shorthand definitions require `E = `; named lists require `= `, with a space
-after the equals sign. Unmarked expressions remain Perl. Destructive shortcuts
+Shorthand definitions start directly with E: `E s triple return 3 * shift`.
+Bare named lists look like `colors red, blue`. EVAL always takes literal Perl;
+E reserves the five spaced definition tags. Destructive shortcuts
 ask `Continue? [y/N]`; append `!` to bypass the question (`D1!`, `R2!`, `Q!`).
 New values/files do not ask. Full command names keep their existing behavior.
 See the shorthand guide for all force forms, quoting rules, and batch behavior.
@@ -41,8 +42,8 @@ explicit numbered entries can replace them. Blank input does nothing.
 
 Session functions are callable by immediate code and RUN. They do not enter
 LIST or SAVE. Redefining a named subroutine through ordinary Perl replaces it
-with Perl's usual warning and no confirmation prompt. Marked shorthand
-redefinitions ask first; `E! = s ...` bypasses that question. Existing code
+with Perl's usual warning and no confirmation prompt. Shorthand
+redefinitions ask first; `E! s ...` bypasses that question. Existing code
 references keep the old body.
 FUNCTIONS also works during AUTO and lists only live names, excluding other
 packages and forward declarations without a body. See
