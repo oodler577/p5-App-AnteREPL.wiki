@@ -6,7 +6,11 @@ targets.
 
 For immediate function/container definitions and implicit word lists, see
 [shortcuts and shorthand](Shortcuts-and-shorthand). Literal EVAL and stored
-programs always retain ordinary Perl syntax.
+programs always retain ordinary Perl syntax. Shorthand is explicitly marked:
+`E = s triple return 3 * shift` or `= a one, two`. Without the equals-and-space
+marker, expressions stay Perl. Native quotes work inside marked lists as well.
+Replacing a shorthand destination asks first; `E! = s ...` or `= a! ...`
+skips that confirmation. Literal Perl retains its normal redefinition behavior.
 
 ## Ordinary calls can omit parentheses
 
@@ -203,8 +207,10 @@ An empty workspace reports `No functions defined in this workspace.` After
 
 ## Redefine a function
 
-Defining a named subroutine again replaces the function used by subsequent
-calls and prints Perl's usual warning by default. There is no confirmation:
+Defining a named subroutine again through ordinary Perl replaces the function
+used by subsequent calls and prints Perl's usual warning. There is no confirmation
+for literal Perl; marked shorthand redefinitions ask first (`E! = s ...` skips
+that question):
 
 ```text
 EVAL sub triple { return 4 * shift; }

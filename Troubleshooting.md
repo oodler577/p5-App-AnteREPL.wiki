@@ -160,7 +160,8 @@ bareword error matches a command, AnteREPL replaces that interpreter error with
 a hint: `cls` gives `REPL commands must be uppercase; try, "CLS".` It does not
 run CLS automatically. Valid keywords such as `eval` and `chdir`, defined
 functions, and their normal errors retain Perl's meaning. Immediate destination
-lists have a separate [shorthand grammar](Shortcuts-and-shorthand). During AUTO,
+lists require an equals-and-space marker and have a separate
+[shorthand grammar](Shortcuts-and-shorthand). Unmarked expressions stay Perl. During AUTO,
 ordinary Perl is stored as source; errors in stored programs retain numbered locations.
 Use `AUTO OFF`, Ctrl-C, or Ctrl-D to end AUTO; `auto off` is not a command.
 Environment names and values keep their case: `ENV set` reads the variable
@@ -172,3 +173,22 @@ Ctrl-C cancels the entry or interrupts running code, then shows exit directions.
 Use `QUIT` to leave after saving, or `QUIT!` to discard unsaved source. Ctrl-D
 also exits when AUTO is off and source is saved. During AUTO, Ctrl-D ends AUTO
 instead. This lets you recover from a bad entry without losing the session.
+
+## A shortcut asks for confirmation
+
+Destructive shortcuts default to No. Type `y` or `yes` to approve, or append
+`!` to the shortcut to skip the question: `D1! 10`, `S! demo.pl`, `Q!`.
+New values do not ask; replacements do. Editors prepare changes before asking.
+Enter, No, Ctrl-D, and Esc in screen mode cancel. Ctrl-C interrupts.
+Piped input cannot confirm and never consumes a following line as an answer;
+use an explicit forced form there. Full-length commands retain their prior rules.
+
+## Real Perl looks like shorthand
+
+Only an explicit equals-and-space marker enters the shorthand grammar:
+`E = s triple return 3 * shift` defines a function. Without the marker,
+`E s triple return 3 * shift` is Perl's substitution with `t` as delimiter.
+Normal quotes, q/qq/qw, substitutions, and function calls need no mode switch.
+`=word` without a space remains Perl/POD syntax. Native quote operators also
+work as values inside marked lists; quote literal operator names such as
+`"q", "s"` when next to delimiters.
