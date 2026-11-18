@@ -109,6 +109,7 @@ unchanged. Values never undergo shell expansion. See
 | `!! command` | Lend the terminal to an interactive external command |
 | `chdir '/path'` | Ordinary Perl: change this session's working directory |
 | `HELP` | Complete built-in reference; pauses by screenful in screen mode |
+| `CD [directory]` / `CHDIR [directory]` | Change AnteREPL's working directory; no argument uses the home directory |
 | `QUIT` / `EXIT` | Exit if source saved, or refuse with an explanation |
 | `QUIT!` / `EXIT!` | Exit and discard unsaved source |
 

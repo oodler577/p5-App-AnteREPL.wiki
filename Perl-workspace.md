@@ -4,6 +4,35 @@ Immediate input and `RUN` evaluate real Perl in a shared package. Line
 numbers organize source; they do not turn Perl into BASIC or create GOTO
 targets.
 
+## Ordinary calls can omit parentheses
+
+After a function is defined, use Perl's normal call syntax:
+
+```text
+EVAL sub triple { 3 * shift }
+say triple 14
+42
+```
+
+Prototypes still control Perl's parsing. For example:
+
+```text
+EVAL sub scalar_arg ($) { 3 * $_[0] }
+say scalar_arg 14
+42
+EVAL sub total (@) { my $n = 0; $n += $_ for @_; $n }
+say total 1, 2, 3
+6
+EVAL sub apply (&@) { my $f = shift; map { $f->($_) } @_ }
+say join q{,}, apply { $_[0] * 2 } 1, 2, 3
+2,4,6
+```
+
+The parentheses in prototype declarations and code-reference calls are
+intentional. Keep parentheses where required or useful for grouping arguments.
+AnteREPL does not rewrite call syntax. Define or import the function first;
+prototypes installed by `RUN` are available to later immediate calls too.
+
 ## Keep values between commands
 
 ```perl
@@ -95,14 +124,14 @@ it. During AUTO, lowercase `eval` is stored like other Perl source; uppercase
 ```text
 10 sub twice { return 2 * shift }
 RUN
-say twice(21)
+say twice 21
 ```
 
 This prints `42`. `RUN` evaluates the stored source and defines its named
 subroutines in the same workspace as immediate input. It also executes every
 other top-level statement in the program. Merely storing or loading a
 definition does not make it callable; run it first. During AUTO, use
-`EVAL say twice(21)` for an immediate call.
+`EVAL say twice 21` for an immediate call.
 
 You can also define a multiline subroutine directly with AUTO off:
 
@@ -127,12 +156,12 @@ AUTO OFF
 EVAL sub triple {
     return 3 * shift;
 }
-say triple(14)
+say triple 14
 ```
 
 Press ordinary Enter after `}`. The definition produces no output; the next
 entry calls it and prints `42`. EVAL also works during AUTO, but does not turn
-AUTO off. Use `? triple(14)` to call it immediately while AUTO remains active.
+AUTO off. Use `? triple 14` to call it immediately while AUTO remains active.
 
 The function lives in this Perl process and is callable from immediate code
 and RUN. Its definition does not enter the numbered program, LIST, or SAVE.
@@ -176,7 +205,7 @@ calls and prints Perl's usual warning by default. There is no confirmation:
 ```text
 EVAL sub triple { return 4 * shift; }
 Subroutine triple redefined at PERL_ANTE_REPL_prompt line 1.
-EVAL say triple(14)
+EVAL say triple 14
 56
 ```
 
@@ -192,7 +221,7 @@ EVAL do {
     sub twice { return 2 * shift; }
     say "Setup $setups";
 }
-EVAL say twice(21)
+EVAL say twice 21
 ```
 
 The first entry prints `Setup 1`; the second prints `42` without rerunning the

@@ -72,7 +72,7 @@ rules as fresh input. Be deliberate about which row you submit.
 
 Move up to an earlier command, edit it, and press Enter. Its result replaces
 the previous output immediately below that entry. For example, change
-`say triple(14)` to `say triple(3)` and the `42` underneath becomes `9`.
+`say triple 14` to `say triple 3` and the `42` underneath becomes `9`.
 Repeated reruns do not accumulate result lines at the bottom.
 
 Shorter results remove leftover old output; a silent rerun removes its old
@@ -199,7 +199,7 @@ or key reads. Short normal listings complete immediately.
 | Ctrl-Home | Move to the visible top row |
 | Ctrl-U | Clear current row |
 | Ctrl-L | Redraw |
-| Ctrl-C | Cancel entry/end AUTO, or interrupt running Perl |
+| Ctrl-C | Cancel entry/end AUTO or interrupt Perl; show QUIT/QUIT!/Ctrl-D exit guidance |
 | Ctrl-D | End AUTO/cancel unfinished input; outside AUTO, exit only if source is saved |
 
 The screen retains only rows that fit the terminal. Long rows wrap at its

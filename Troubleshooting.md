@@ -5,7 +5,7 @@
 Bare input is Perl. Use `! pwd`, `! env`, or `! cat filename` for shell commands
 available on your system. Use the built-in `ENV` to inspect and change the
 environment of AnteREPL itself. For a persistent directory change, use
-`chdir '/path' or die $!`.
+`CD '/path'`, `CHDIR '/path'`, or Perl's `chdir '/path' or die $!`.
 
 ## `say hi` does not print what I expected
 
@@ -30,7 +30,7 @@ Press ordinary Enter after the closing `}`. Shift+Enter/Ctrl-N inserts a new
 line without submitting. A successful definition produces no output.
 
 If the next command also produces no output, try `STATUS`. EVAL leaves AUTO
-active when it was already on; an ordinary call such as `say triple(14)` is
+active when it was already on; an ordinary call such as `say triple 14` is
 then stored quietly. Use `AUTO OFF` and try the call again. This keeps the
 completed function intact.
 
@@ -151,12 +151,23 @@ Include `anterepl --version`, `perl -V`, operating system, terminal, screen or
 plain mode, and the shortest input that demonstrates the problem. Report it
 in the [issue tracker](https://github.com/oodler577/p5-App-AnteREPL/issues).
 
-## A lowercase command produces a Perl error
+## A lowercase command asks me to use uppercase
 
 REPL commands and subcommands must be uppercase: `LIST`, `AUTO OFF`,
 `LIST SLOW`, `ENV SET`, `DUMP`, and `PEEK`. Lowercase and mixed-case words are
-ordinary Perl, so `list` can call a Perl function named `list`, or produce a
-Perl error if it is not defined. During AUTO, that input is stored as source.
+ordinary Perl, so `list` can call a Perl function named `list`. When an immediate
+bareword error matches a command, AnteREPL replaces that interpreter error with
+a hint: `cls` gives `REPL commands must be uppercase; use CLS.` It does not
+run CLS automatically. Valid keywords such as `eval` and `chdir`, defined
+functions, and their normal errors remain Perl's business. During AUTO, that
+input is stored as source; errors in stored programs retain numbered locations.
 Use `AUTO OFF`, Ctrl-C, or Ctrl-D to end AUTO; `auto off` is not a command.
 Environment names and values keep their case: `ENV set` reads the variable
 named `set`, while `ENV SET name value` sets a variable.
+
+## Ctrl-C did not close AnteREPL
+
+Ctrl-C cancels the entry or interrupts running code, then shows exit directions.
+Use `QUIT` to leave after saving, or `QUIT!` to discard unsaved source. Ctrl-D
+also exits when AUTO is off and source is saved. During AUTO, Ctrl-D ends AUTO
+instead. This lets you recover from a bad entry without losing the session.

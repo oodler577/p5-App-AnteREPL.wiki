@@ -122,10 +122,25 @@ AnteREPL screen. In plain mode both escapes use normal terminal I/O.
 
 ## Directory and parent-shell behavior
 
-Use Perl to change the session's directory:
+Use `CD` or its alias `CHDIR` to change the session's directory:
+
+```text
+CD ..
+CHDIR '/path/to/work'
+CD 'directory with spaces'
+```
+
+Paths are literal, with quoting for spaces. With no argument, these commands
+use `HOME`, or `USERPROFILE` on native Windows when `HOME` is unset. A failed
+change prints an explanation and leaves the working directory unchanged.
+There is no shell expansion of `$variables` or `~` in these command arguments.
+
+Lowercase `chdir` is still ordinary Perl. Use it for Perl expressions and
+your own error handling:
 
 ```perl
 chdir '/path/to/work' or die $!;
+chdir $ENV{HOME} or die $!;
 ```
 
 `! cd ...` changes only the short-lived child shell. Likewise, exporting a
