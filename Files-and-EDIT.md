@@ -38,9 +38,11 @@ not remember the original filename as a SAVE destination.
 not redirect a filename-less SAVE. EXPORT does not change the remembered
 SAVE destination or mark the numbered program saved.
 
-Loading `.bperl` requires its native header. Any file beginning with a BASIC
-PERL header is validated as native regardless of its extension. Malformed
-records or duplicate numbers leave the current program intact.
+Loading `.bperl` requires its native header, `# PERL ANTE REPL V0.1`.
+Legacy `# BASIC PERL V0.1` files remain readable; native-format saves write the
+current header. Either header identifies native numbered source regardless of
+the filename extension. Malformed records or duplicate numbers leave the
+current program intact.
 
 Files are UTF-8. CRLF is accepted on input and normalized to LF; each stored
 physical line ends with a newline when saved. NUL and bare carriage returns

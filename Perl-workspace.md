@@ -175,7 +175,7 @@ calls and prints Perl's usual warning by default. There is no confirmation:
 
 ```text
 EVAL sub triple { return 4 * shift; }
-Subroutine triple redefined at BASIC_PERL_prompt line 1.
+Subroutine triple redefined at PERL_ANTE_REPL_prompt line 1.
 EVAL say triple(14)
 56
 ```
