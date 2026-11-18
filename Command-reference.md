@@ -110,6 +110,9 @@ unchanged. Values never undergo shell expansion. See
 | `HELP` | Complete built-in reference |
 | `QUIT` / `EXIT` | Exit if source saved, or refuse with an explanation |
 | `QUIT!` / `EXIT!` | Exit and discard unsaved source |
+
+All four exit forms print a newline so the shell prompt starts on a fresh
+line. Screen mode restores the original terminal display before printing it.
 | Ctrl-D | End AUTO and cancel unfinished input; otherwise exit if source saved |
 
 `! cd` changes only the child shell. Use `%ENV` or ENV SET for environment
