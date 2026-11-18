@@ -14,7 +14,7 @@ Start with [Installation](Installation), then follow the
 |---|---|---|
 | Scrolling screen, or “VRAM” | Recent input and output, editable with the cursor | Move to a row, change it, press Enter to submit it |
 | In-memory program | Perl source indexed by editing numbers | `AUTO`, numbered input, `LIST`, `EDIT`, `LOAD`, `RUN`, `SAVE` |
-| Live Perl state | Variables and functions from executed code, plus process `%ENV` | Immediate Perl, `dump`, `peek`, and `ENV` commands |
+| Live Perl state | Variables and functions from executed code, plus process `%ENV` | Immediate Perl, `DUMP`, `PEEK`, and `ENV` commands |
 
 `SAVE` writes program source, not the screen or live variables. `EDIT` opens
 the **program** in your local editor; `EDIT ENV` opens the **environment**.

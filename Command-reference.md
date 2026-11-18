@@ -1,6 +1,8 @@
 # Command reference
 
-Commands are case-insensitive except **EVAL**, which must be uppercase.
+All REPL commands and subcommands must be **uppercase**, including DUMP and PEEK.
+Lowercase and mixed-case input is ordinary Perl: it executes with AUTO off and
+is stored with AUTO on. Filenames, variable names, and values retain their case.
 Lowercase `eval` is Perl's keyword. Quote filenames and arguments containing
 spaces. Type `HELP` in AnteREPL for the complete offline reference, including
 screen keys, startup switches, defaults, and literal-input rules.
@@ -23,8 +25,8 @@ screen keys, startup switches, defaults, and literal-input rules.
 | `EVAL sub name { ... }` | Define a function in the current session's symbol table without storing its source |
 | `FUNCTIONS` | List defined functions alphabetically in the current workspace, including imports; takes no arguments |
 | `? expression` | Evaluate in scalar context and display the result |
-| `DUMP expression` | Display with Data::Dumper, e.g. `dump \%ENV` |
-| `PEEK expression` | Inspect with Devel::Peek, e.g. `peek $FOO, 10` |
+| `DUMP expression` | Display with Data::Dumper, e.g. `DUMP \%ENV` |
+| `PEEK expression` | Inspect with Devel::Peek, e.g. `PEEK $FOO, 10` |
 
 Editing numbers range from 1 to 999999999. AUTO skips existing numbers;
 explicit numbered entries can replace them. Blank input does nothing.

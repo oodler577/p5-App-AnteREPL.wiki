@@ -88,7 +88,7 @@ eval 'say "string eval"';
 
 Use `$@` in the same submitted entry, since the next REPL evaluation can change
 it. During AUTO, lowercase `eval` is stored like other Perl source; uppercase
-`EVAL` explicitly executes immediately. Other commands remain case-insensitive.
+`EVAL` explicitly executes immediately. All other REPL commands and subcommands must also be uppercase.
 
 ## Call a function from the stored program
 
@@ -150,7 +150,7 @@ never automatically copies its source into the program.
 
 ## List available functions
 
-Type `FUNCTIONS` (or `functions`) to list defined function names in the current
+Type `FUNCTIONS` to list defined function names in the current
 workspace, one per line in alphabetical order:
 
 ```text
@@ -203,18 +203,18 @@ other side effects already performed.
 ## Inspect values and their internals
 
 ```perl
-dump $FOO
-dump \%ENV
+DUMP $FOO
+DUMP \%ENV
 ? $FOO->{names}[0]
-peek $FOO
-peek $FOO, 10
+PEEK $FOO
+PEEK $FOO, 10
 ```
 
-`dump` calls `Data::Dumper::Dumper`. References let it display whole arrays
+`DUMP` calls `Data::Dumper::Dumper`. References let it display whole arrays
 and hashes. `? expression` evaluates in scalar context and uses a terse Dumper
 display. Ordinary expression input does not print its return value.
 
-`peek` calls the core module **Devel::Peek**, showing scalar types, flags,
+`PEEK` calls the core module **Devel::Peek**, showing scalar types, flags,
 reference counts, and referenced values. The optional number limits traversal.
 It operates directly on the expression, rather than a copied result.
 

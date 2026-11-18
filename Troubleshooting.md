@@ -136,3 +136,13 @@ QUIT! when intentionally discarding them.
 Include `anterepl --version`, `perl -V`, operating system, terminal, screen or
 plain mode, and the shortest input that demonstrates the problem. Report it
 in the [issue tracker](https://github.com/oodler577/p5-App-AnteREPL/issues).
+
+## A lowercase command produces a Perl error
+
+REPL commands and subcommands must be uppercase: `LIST`, `AUTO OFF`,
+`LIST SLOW`, `ENV SET`, `DUMP`, and `PEEK`. Lowercase and mixed-case words are
+ordinary Perl, so `list` can call a Perl function named `list`, or produce a
+Perl error if it is not defined. During AUTO, that input is stored as source.
+Use `AUTO OFF`, Ctrl-C, or Ctrl-D to end AUTO; `auto off` is not a command.
+Environment names and values keep their case: `ENV set` reads the variable
+named `set`, while `ENV SET name value` sets a variable.

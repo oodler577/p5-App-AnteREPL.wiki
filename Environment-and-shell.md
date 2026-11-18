@@ -21,11 +21,11 @@ Normal Perl works too:
 ```perl
 $ENV{GREETING} = 'hello world';
 say $ENV{GREETING};
-dump \%ENV
+DUMP \%ENV
 delete $ENV{GREETING};
 ```
 
-ENV subcommand names are reserved: use `dump $ENV{SET}` to inspect a variable
+ENV subcommand names are reserved: use `DUMP $ENV{SET}` to inspect a variable
 whose name is `SET`, for example.
 
 ## Edit the environment in your editor
