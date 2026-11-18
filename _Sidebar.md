@@ -8,6 +8,7 @@
 - [Environment and shell](Environment-and-shell)
 - [Perl workspace](Perl-workspace)
 - [Command reference](Command-reference)
+- [Shortcuts and shorthand](Shortcuts-and-shorthand)
 - [Troubleshooting](Troubleshooting)
 
 [Source](https://github.com/oodler577/p5-App-AnteREPL) ·

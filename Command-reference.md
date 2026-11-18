@@ -1,8 +1,10 @@
 # Command reference
 
 All REPL commands and subcommands must be **uppercase**, including DUMP and PEEK.
-Lowercase and mixed-case input is ordinary Perl: it executes with AUTO off and
-is stored with AUTO on. Filenames, variable names, and values retain their case.
+Lowercase Perl keywords and defined functions retain their meaning. The
+explicit definition tags and immediate list shorthand have their own small
+grammar; see [all shortcuts and shorthand forms](Shortcuts-and-shorthand).
+Filenames, variable names, and values retain their case.
 Lowercase `eval` is Perl's keyword. Quote filenames and arguments containing
 spaces. Type `HELP` in AnteREPL for the complete offline reference, including
 screen keys, startup switches, defaults, and literal-input rules.

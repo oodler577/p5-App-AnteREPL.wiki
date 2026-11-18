@@ -4,6 +4,10 @@ Immediate input and `RUN` evaluate real Perl in a shared package. Line
 numbers organize source; they do not turn Perl into BASIC or create GOTO
 targets.
 
+For immediate function/container definitions and implicit word lists, see
+[shortcuts and shorthand](Shortcuts-and-shorthand). Literal EVAL and stored
+programs always retain ordinary Perl syntax.
+
 ## Ordinary calls can omit parentheses
 
 After a function is defined, use Perl's normal call syntax:
