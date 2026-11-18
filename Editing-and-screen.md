@@ -1,8 +1,57 @@
 # Editing and the scrolling screen
 
-AnteREPL keeps a session screen of input and output. New output scrolls
-upward. The cursor moves through the displayed text; up-arrow does not select
-a command from shell history.
+The visible terminal is the whole working screen, or "VRAM". An 80-column,
+24-row terminal gives you 80 by 24 cells. There is no extra work area hiding
+above it or off to the right. Output at the bottom scrolls old rows away.
+Long lines wrap; the wrapped pieces still make one line of Perl.
+
+## Resizing, explained simply
+
+Think of the screen as a sheet of graph paper:
+
+1. **Make it smaller:** cells on the right and bottom get cut off. AnteREPL
+   first keeps one separate copy, then crops the screen and prints a warning.
+   The warning tells you the old size, for example `RECOVER at 80x24`.
+2. **Make it bigger:** you get empty cells. Lost text does **not** come back.
+   There is no new warning.
+3. **Want the old sheet back?** Enlarge to at least the size in the warning
+   and type `RECOVER`. The saved sheet replaces the current screen. It does
+   not run anything or merge changes made after shrinking.
+
+The saved copy is an **inactive bank**. Cursor keys cannot enter it, and Enter
+cannot execute text from it. `RECOVER` refuses while the window is too small.
+After a successful recovery, the bank is empty. `CLS` also empties it.
+
+Dragging a window edge may cause many resize events. We keep the **first**
+unclaimed copy through those events, so it is not replaced by already-cut text.
+There is one copy, not a resize history. It is not saved to disk. Growing alone
+never restores it. Ordinary output scrolling does not create a bank.
+
+The warning appears after the size changes, without a yes/no question; printing
+it may scroll more rows away. Size changes are detected while waiting for input,
+without needing a keypress. Running Perl must print or return control before
+the screen refreshes.
+
+Your **numbered program is a separate notebook**. Resizing, scrolling, clearing
+the screen, and recovering a screen do not change its source or live variables,
+functions, or environment. `LIST` copies source from the notebook onto the
+screen. `SAVE` writes that source to a file. `EDIT` opens the notebook.
+
+An input entry that loses some text cannot run as a partial command. Re-enter
+it, recover an intact screen, or use `EDIT` for source larger than the screen.
+Use `LIST PAUSE`, a line range, or the paged `HELP` to read longer material.
+PageUp and Ctrl-Home only move inside the visible area.
+
+## Why this feels like a C64
+
+The C64's character screen had 40 columns and 25 rows. Its screen editor let
+you move into displayed text, change it, and press Return to submit the line.
+That physical screen is the inspiration here; the numbered program is stored
+separately. AnteREPL follows the size of your terminal instead of fixing it at
+40 by 25. Window resizing and `RECOVER` are additions for a modern terminal.
+
+Sources: Commodore's [User's Guide](https://www.homecomputermuseum.nl/wp-content/uploads/2020/04/Commodore-64_Users-Guide-1982.pdf)
+and [Programmer's Reference Guide, screen editor](https://www.lost-manuals.com/pdf/commodore--c64--user--ID9153.pdf).
 
 ## Change source through LIST
 
@@ -27,7 +76,7 @@ the previous output immediately below that entry. For example, change
 Repeated reruns do not accumulate result lines at the bottom.
 
 Shorter results remove leftover old output; a silent rerun removes its old
-result entirely. Later entries and their output remain intact, without an
+result entirely. Later entries and their output remain intact while they fit, without an
 added blank spacer. The cursor stays immediately below the new result, at
 the start of the following entry if one exists. Esc or Ctrl-End takes you
 to a fresh row at the bottom. Blank lines deliberately printed by Perl remain.
@@ -37,10 +86,10 @@ submit from the middle. Errors, LIST output, and program input prompts use
 the same placement. This only replaces displayed results: executing Perl
 again still repeats its side effects. Plain mode is unchanged.
 
-## Clear the screen and keep "VRAM"
+## Clear the screen and keep the program
 
 Type `CLS`. The display becomes blank and the cursor returns to the top left.
-The in-memory program ("VRAM"), live Perl variables, `%ENV`, AUTO settings,
+The numbered program, live Perl variables, `%ENV`, AUTO settings,
 save filename, unsaved status, and source undo are all preserved.
 
 ```text
@@ -52,7 +101,7 @@ RUN
 still here
 ```
 
-CLS also removes retained screen rows, so PageUp cannot recover old output.
+CLS also forgets the inactive resize bank, so RECOVER cannot undo it.
 Use `LIST` to display your program again. `CLEAR`/`NEW` erase the program;
 Ctrl-L redraws the existing display. In plain mode, CLS clears an ANSI-capable
 terminal; it produces no output when redirected, piped, or using `TERM=dumb`.
@@ -138,25 +187,25 @@ or key reads. Short normal listings complete immediately.
 | Key | Action |
 |---|---|
 | Arrows | Move through screen text |
-| Left at row start | Move to the end of the previous row; stop at the oldest retained row |
+| Left at row start | Move to the end of the previous row; stop at the visible top row |
 | Enter | Submit selected row or its grouped multiline entry |
 | Shift+Enter / Ctrl-N | Insert newline at cursor without submitting; Shift+Enter requires a distinct key sequence |
 | Insert | Toggle insert/overwrite; insertion is the default |
 | Backspace / Delete | Remove characters |
 | Tab | Insert spaces to the next four-column tab stop |
 | Home / End | Start/end of current row |
-| PageUp / PageDown | Traverse retained screen rows |
+| PageUp / PageDown | Move within visible screen rows |
 | Esc / Ctrl-End | Move to a fresh blank row at the bottom |
-| Ctrl-Home | Move to the oldest retained row |
+| Ctrl-Home | Move to the visible top row |
 | Ctrl-U | Clear current row |
 | Ctrl-L | Redraw |
 | Ctrl-C | Cancel entry/end AUTO, or interrupt running Perl |
 | Ctrl-D | End AUTO/cancel unfinished input; outside AUTO, exit only if source is saved |
 
-The session retains up to 5,000 rows. Long rows scroll horizontally instead
-of wrapping. Left crosses row boundaries one at a time, including empty rows,
-and scrolls the view when needed. Wide or combining Unicode characters can
-misalign the cursor.
+The screen retains only rows that fit the terminal. Long rows wrap at its
+width. Left crosses row boundaries one at a time, including empty rows.
+Wide or combining Unicode characters can misalign the cursor; the editor
+currently counts one cell per character.
 The screen is not saved between sessions; use `SAVE` for program source.
 
 ## Insert a line while editing a block

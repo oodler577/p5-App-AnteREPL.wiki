@@ -51,20 +51,34 @@ overwrite and insertion; insertion is the default.
 Move up to it, edit, and press Enter. The new result replaces that entry's
 previous output directly underneath it, clearing any leftover result rows.
 The cursor stays below the new result, at the start of the following command
-if one exists. No blank spacer is inserted. Later commands remain on screen;
+if one exists. No blank spacer is inserted. Later commands remain while they fit;
 Esc/Ctrl-End returns to fresh input at the bottom. Blank lines printed by Perl
 remain. This does not undo earlier Perl side effects.
 
 ## Output scrolled away
 
-Use PageUp/PageDown or Ctrl-Home to navigate retained rows. Esc/Ctrl-End returns
-to a fresh input row. For a long program, use `LIST PAUSE`, `LIST SLOW`, or a
-range. The screen retains up to 5,000 rows in the current session only.
+Rows that scroll above the visible screen are gone. PageUp cannot bring them
+back. For stored source, use `LIST PAUSE`, `LIST SLOW`, or a line range to show
+it again. `HELP` pauses by screenful. Esc/Ctrl-End returns to fresh input.
+
+## I made the window smaller, then bigger
+
+Smaller cuts cells off; bigger adds empty cells. This is deliberate. Shrinking
+warns and keeps one inactive copy. Enlarge to the size in the warning, then
+type `RECOVER` to replace the current screen with that copy. Nothing comes back
+automatically, and no code runs during recovery. `CLS` forgets the copy.
+See [the graph-paper explanation](Editing-and-screen).
+
+## An entry says it was clipped
+
+Some of its text went outside the screen. AnteREPL will not run only the
+remaining fragment. Re-enter it on a fresh row, recover an intact screen after
+enlarging, or put larger code in the numbered program with `EDIT`.
 
 ## Clear the screen without losing my program
 
-Use `CLS`. It clears the display and retained screen rows while keeping the
-program ("VRAM"), live variables, `%ENV`, AUTO, and source undo. `LIST` shows
+Use `CLS`. It clears the display and resize bank while keeping the
+numbered program, live variables, `%ENV`, AUTO, and source undo. `LIST` shows
 the stored source again. `CLEAR`/`NEW` erase source; Ctrl-L only redraws.
 
 ## A variable seems to disappear between inputs

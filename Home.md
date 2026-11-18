@@ -12,13 +12,18 @@ Start with [Installation](Installation), then follow the
 
 | Thing | What it contains | How you work with it |
 |---|---|---|
-| Scrolling screen, or “VRAM” | Recent input and output, editable with the cursor | Move to a row, change it, press Enter to submit it |
+| Visible screen, or “VRAM” | Exactly the terminal's work area; no hidden history | Move to a row, change it, press Enter to submit it |
 | In-memory program | Perl source indexed by editing numbers | `AUTO`, numbered input, `LIST`, `EDIT`, `LOAD`, `RUN`, `SAVE` |
 | Live Perl state | Variables and functions from executed code, plus process `%ENV` | Immediate Perl, `DUMP`, `PEEK`, and `ENV` commands |
 
 `SAVE` writes program source, not the screen or live variables. `EDIT` opens
 the **program** in your local editor; `EDIT ENV` opens the **environment**.
 Changing a screen row has no effect until you press Enter on it.
+
+Think of the screen as graph paper. Shrinking cuts off cells and saves one
+separate copy; growing adds empty cells. `RECOVER` restores that copy only
+when you ask and the terminal is large enough. Your numbered program stays
+in its own notebook. See [screen resizing, explained simply](Editing-and-screen).
 
 ## Choose a task
 

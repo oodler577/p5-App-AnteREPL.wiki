@@ -55,7 +55,8 @@ packages and forward declarations without a body. See
 | `RENUM [start [step]]` | Renumber, default start 10 and step 10 |
 | `REORDER [start [step]]` | Alias for RENUM |
 | `UNDO` | Reverse a source edit; up to 50 retained |
-| `CLS` | Clear display and retained screen rows; keep program ("VRAM"), variables, environment, and AUTO |
+| `CLS` | Clear visible screen and resize bank; keep program, variables, environment, and AUTO |
+| `RECOVER` | Replace current screen with its pre-shrink copy, if the terminal is large enough; screen mode only |
 | `NEW` / `CLEAR` | Clear source and its save filename; keep workspace |
 | `RESET` | Fresh workspace; keep source and process environment |
 | `STATUS` | Line count, save state, filename, and active AUTO next/step |
@@ -107,7 +108,7 @@ unchanged. Values never undergo shell expansion. See
 | `! command` | Run system shell; screen mode captures output with closed stdin |
 | `!! command` | Lend the terminal to an interactive external command |
 | `chdir '/path'` | Ordinary Perl: change this session's working directory |
-| `HELP` | Complete built-in reference |
+| `HELP` | Complete built-in reference; pauses by screenful in screen mode |
 | `QUIT` / `EXIT` | Exit if source saved, or refuse with an explanation |
 | `QUIT!` / `EXIT!` | Exit and discard unsaved source |
 
