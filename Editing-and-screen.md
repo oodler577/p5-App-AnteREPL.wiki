@@ -1,9 +1,21 @@
 # Editing and the scrolling screen
 
-The visible terminal is the whole working screen, or "VRAM". An 80-column,
-24-row terminal gives you 80 by 24 cells. There is no extra work area hiding
+The white border encloses the whole working screen, or "VRAM". An 80-column,
+24-row terminal gives you 78 by 20 editable cells. The border uses two columns
+and two rows; a command legend uses the bottom two rows. There is no extra work area hiding
 above it or off to the right. Output at the bottom scrolls old rows away.
 Long lines wrap; the wrapped pieces still make one line of Perl.
+
+The legend stays outside VRAM. Type a highlighted label and press Enter:
+`H` opens HELP, `L` lists the program, `Q` asks to quit. These are command
+spellings, not Ctrl-key bindings. HELP has the complete list. Narrow windows
+show fewer labels, keeping Help and Quit first. Below three columns or five
+rows, the frame and legend are omitted.
+
+Insert mode requests a blinking bar cursor; Insert switches to overwrite
+with a blinking block. The terminal must support these styles, and its settings
+may override them. Exiting restores the default cursor style. Plain mode leaves
+cursor appearance to the terminal and has no border or legend.
 
 ## Resizing, explained simply
 
@@ -11,7 +23,8 @@ Think of the screen as a sheet of graph paper:
 
 1. **Make it smaller:** cells on the right and bottom get cut off. AnteREPL
    first keeps one separate copy, then crops the screen and prints a warning.
-   The warning tells you the old size, for example `RECOVER at 80x24`.
+   The warning tells you the full terminal size, including the frame and legend,
+   for example `RECOVER at 80x24` for a 78x20 working area.
 2. **Make it bigger:** you get empty cells. Lost text does **not** come back.
    There is no new warning.
 3. **Want the old sheet back?** Enlarge to at least the size in the warning
@@ -88,7 +101,8 @@ again still repeats its side effects. Plain mode is unchanged.
 
 ## Clear the screen and keep the program
 
-Type `CLS`. The display becomes blank and the cursor returns to the top left.
+Type `CLS`. The interior becomes blank and the cursor returns to its top left.
+The border and command legend remain visible and cannot be edited or submitted.
 The numbered program, live Perl variables, `%ENV`, AUTO settings,
 save filename, unsaved status, and source undo are all preserved.
 

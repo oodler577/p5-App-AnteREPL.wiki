@@ -66,7 +66,7 @@ packages and forward declarations without a body. See
 | `RENUM [start [step]]` | Renumber, default start 10 and step 10 |
 | `REORDER [start [step]]` | Alias for RENUM |
 | `UNDO` | Reverse a source edit; up to 50 retained |
-| `CLS` | Clear visible screen and resize bank; keep program, variables, environment, and AUTO |
+| `CLS` | Clear VRAM interior and resize bank; keep border, legend, program, variables, environment, and AUTO |
 | `RECOVER` | Replace current screen with its pre-shrink copy, if the terminal is large enough; screen mode only |
 | `NEW` / `CLEAR` | Clear source and its save filename; keep workspace |
 | `RESET` | Fresh workspace; keep source and process environment |
@@ -123,10 +123,12 @@ unchanged. Values never undergo shell expansion. See
 | `CD [directory]` / `CHDIR [directory]` | Change AnteREPL's working directory; no argument uses the home directory |
 | `QUIT` / `EXIT` | Exit if source saved, or refuse with an explanation |
 | `QUIT!` / `EXIT!` | Exit and discard unsaved source |
-
-All four exit forms print a newline so the shell prompt starts on a fresh
-line. Screen mode restores the original terminal display before printing it.
+| `Q` / `Q!` | Ask to quit / quit without asking, including in plain mode |
 | Ctrl-D | End AUTO and cancel unfinished input; otherwise exit if source saved |
+
+Interactive exits print `Thank, we hope something good happens to you today!`
+on its own line. Screen mode first restores the original terminal display and
+default cursor style. Batch output omits the farewell.
 
 `! cd` changes only the child shell. Use `%ENV` or ENV SET for environment
 changes that future child commands should inherit.

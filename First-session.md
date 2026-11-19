@@ -78,6 +78,9 @@ SAVE hello.bperl
 QUIT
 ```
 
+The REPL restores the terminal and prints:
+`Thank, we hope something good happens to you today!`
+
 Next time:
 
 ```sh

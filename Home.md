@@ -12,13 +12,18 @@ Start with [Installation](Installation), then follow the
 
 | Thing | What it contains | How you work with it |
 |---|---|---|
-| Visible screen, or “VRAM” | Exactly the terminal's work area; no hidden history | Move to a row, change it, press Enter to submit it |
+| Visible screen, or “VRAM” | The area inside the white border; no hidden history | Move to a row, change it, press Enter to submit it |
 | In-memory program | Perl source indexed by editing numbers | `AUTO`, numbered input, `LIST`, `EDIT`, `LOAD`, `RUN`, `SAVE` |
 | Live Perl state | Variables and functions from executed code, plus process `%ENV` | Immediate Perl, `DUMP`, `PEEK`, and `ENV` commands |
 
 `SAVE` writes program source, not the screen or live variables. `EDIT` opens
 the **program** in your local editor; `EDIT ENV` opens the **environment**.
 Changing a screen row has no effect until you press Enter on it.
+
+A two-row command legend stays below VRAM. Type a label and press Enter; `H`
+shows every command. An 80x24 terminal has a 78x20 working area. Insert mode
+requests a blinking bar cursor; overwrite requests a blinking block. Plain
+mode uses normal terminal input without the frame, legend, or cursor styling.
 
 Think of the screen as graph paper. Shrinking cuts off cells and saves one
 separate copy; growing adds empty cells. `RECOVER` restores that copy only

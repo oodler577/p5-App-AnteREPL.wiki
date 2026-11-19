@@ -1,5 +1,41 @@
 # Troubleshooting
 
+## Q or Q! produces a Perl bareword or syntax error
+
+Both spellings work in current code, including `--plain`: Q asks for
+confirmation and Q! exits without asking. A Perl parser error can mean an
+older module is being loaded. From your checkout, check:
+
+```sh
+git pull --ff-only
+git log -1 --oneline
+perl -Ilib -MApp::AnteREPL -e 'print "$INC{q(App/AnteREPL.pm)}\n"'
+perl -Ilib script/anterepl --plain
+```
+
+Restart the REPL after updating. The banner alone does not identify a Git
+revision. If the error persists, include the commit, loaded module path, and
+exact input. Plain mode has no border or legend, but uses the same commands.
+
+## The cursor does not blink or the border looks wrong
+
+Screen mode requests a blinking bar for insert and a blinking block for
+overwrite. Your terminal settings can override cursor appearance. The white
+border uses Unicode box-drawing characters; select a UTF-8 terminal and a font
+that contains them. `--plain` leaves cursor appearance to the terminal and
+omits the border and legend. Extremely small windows also omit the frame.
+
+The legend labels are commands to type with Enter, not Ctrl-key shortcuts.
+They stay outside editable VRAM and remain visible after CLS.
+
+## Exiting the REPL
+
+Q asks for confirmation; Q! exits without asking. QUIT protects unsaved source,
+and QUIT! discards it. Ctrl-D exits when AUTO is off and the stored source is
+saved. Each interactive exit prints `Thank, we hope something good happens to
+you today!` on its own line after restoring the terminal. Batch output has no
+farewell.
+
 ## `pwd`, `env`, or `cat` produces a Perl error
 
 Bare input is Perl. Use `! pwd`, `! env`, or `! cat filename` for shell commands
