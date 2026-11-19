@@ -171,6 +171,11 @@ Press ordinary Enter after `}`. The definition produces no output; the next
 entry calls it and prints `42`. EVAL also works during AUTO, but does not turn
 AUTO off. Use `? triple 14` to call it immediately while AUTO remains active.
 
+A prototype works the same way: `E sub twice ($) { 2 * $_[0] }` completes
+with one Enter, and the next entry, `say twice 21`, prints 42. An open body
+continues until its closing brace. Ctrl-C cancels an unfinished entry;
+commands such as `CLS` typed inside it are still part of the Perl text.
+
 The function lives in this Perl process and is callable from immediate code
 and RUN. Its definition does not enter the numbered program, LIST, or SAVE.
 Here "session-only" means a normal named subroutine in the workspace package,

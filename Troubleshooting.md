@@ -34,10 +34,18 @@ active when it was already on; an ordinary call such as `say triple 14` is
 then stored quietly. Use `AUTO OFF` and try the call again. This keeps the
 completed function intact.
 
-If STATUS itself is absorbed into the entry, press Ctrl-C to cancel, then try
-the definition on one line: `EVAL sub triple { return 3 * shift; }`. If the
-multiline form still fails, include the terminal, Perl version, and exact
-screen text in a report; the closing-brace workflow is covered by terminal
+If STATUS or CLS is absorbed into the entry, press Ctrl-C to cancel it without
+leaving the REPL. Ctrl-D outside AUTO exits when the stored program has no
+unsaved changes; it is not a continuation-cancel key in that mode.
+
+An earlier completion bug mistook the end of a prototype such as `($)` or
+`(@)` for part of a variable. It could leave `E sub ar ($) { say $_[0] }`
+collecting later commands. Update to the latest code: this complete definition
+must submit with one Enter, followed by `EVAL ar "ordinary call"` printing
+`ordinary call`. Both `EVAL s /red/blue/` and `EVAL s/red/blue/` also complete.
+
+If a complete definition still stays open, include the terminal, Perl version,
+and exact screen text in a report. These workflows are covered by terminal
 tests on Linux, but native Windows remains unverified.
 
 ## Editing a LIST row did not change my program
