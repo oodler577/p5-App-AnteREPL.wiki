@@ -20,8 +20,8 @@ Start with [Installation](Installation), then follow the
 the **program** in your local editor; `EDIT ENV` opens the **environment**.
 Changing a screen row has no effect until you press Enter on it.
 
-A two-row command legend stays below VRAM. Type a label and press Enter; `H`
-shows every command. An 80x24 terminal has a 78x20 working area. Insert mode
+A single-line command legend stays below VRAM. Type a label and press Enter; `H`
+shows every command. An 80x24 terminal has a 78x21 working area. Insert mode
 requests a blinking bar cursor; overwrite requests a blinking block. Plain
 mode uses normal terminal input without the frame, legend, or cursor styling.
 

@@ -1,8 +1,8 @@
 # Editing and the scrolling screen
 
 The white border encloses the whole working screen, or "VRAM". An 80-column,
-24-row terminal gives you 78 by 20 editable cells. The border uses two columns
-and two rows; a command legend uses the bottom two rows. There is no extra work area hiding
+24-row terminal gives you 78 by 21 editable cells. The border uses two columns
+and two rows; a command legend uses the bottom row. There is no extra work area hiding
 above it or off to the right. Output at the bottom scrolls old rows away.
 Long lines wrap; the wrapped pieces still make one line of Perl.
 
@@ -12,9 +12,9 @@ spellings, not Ctrl-key bindings. HELP has the complete list. Narrow windows
 show fewer labels, keeping Help and Quit first. Below three columns or five
 rows, the frame and legend are omitted.
 
-Insert mode requests a blinking bar cursor; Insert switches to overwrite
-with a blinking block. The terminal must support these styles, and its settings
-may override them. Exiting restores the default cursor style. Plain mode leaves
+The input loop blinks the cursor every half second using visibility changes.
+Insert requests a bar shape; overwrite requests a block. Terminal support
+determines the shape; blinking does not rely on a native blink setting. Exiting restores the default cursor style. Plain mode leaves
 cursor appearance to the terminal and has no border or legend.
 
 ## Resizing, explained simply
@@ -24,7 +24,7 @@ Think of the screen as a sheet of graph paper:
 1. **Make it smaller:** cells on the right and bottom get cut off. AnteREPL
    first keeps one separate copy, then crops the screen and prints a warning.
    The warning tells you the full terminal size, including the frame and legend,
-   for example `RECOVER at 80x24` for a 78x20 working area.
+   for example `RECOVER at 80x24` for a 78x21 working area.
 2. **Make it bigger:** you get empty cells. Lost text does **not** come back.
    There is no new warning.
 3. **Want the old sheet back?** Enlarge to at least the size in the warning

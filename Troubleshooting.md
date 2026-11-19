@@ -19,8 +19,9 @@ exact input. Plain mode has no border or legend, but uses the same commands.
 
 ## The cursor does not blink or the border looks wrong
 
-Screen mode requests a blinking bar for insert and a blinking block for
-overwrite. Your terminal settings can override cursor appearance. The white
+Screen mode now blinks the cursor through timed visibility changes. Update
+and restart if an older version only requests a blinking style. Bar versus
+block still depends on terminal shape support. The white
 border uses Unicode box-drawing characters; select a UTF-8 terminal and a font
 that contains them. `--plain` leaves cursor appearance to the terminal and
 omits the border and legend. Extremely small windows also omit the frame.
