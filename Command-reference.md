@@ -12,7 +12,7 @@ screen keys, startup switches, defaults, and literal-input rules.
 Shorthand definitions start directly with E: `E s triple return 3 * shift`.
 Bare named lists look like `colors red, blue`. EVAL always takes literal Perl;
 E reserves the five spaced definition tags. Destructive shortcuts
-ask `Continue? [y/N]`; append `!` to bypass the question (`D1!`, `R2!`, `Q!`).
+ask `Continue? [y/N]`; append `!` to bypass the question (`DD!`, `RRR!`, `Q!`).
 New values/files do not ask. Full command names keep their existing behavior.
 See the shorthand guide for all force forms, quoting rules, and batch behavior.
 

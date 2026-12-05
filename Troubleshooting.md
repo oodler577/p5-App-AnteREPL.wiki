@@ -222,7 +222,7 @@ instead. This lets you recover from a bad entry without losing the session.
 ## A shortcut asks for confirmation
 
 Destructive shortcuts default to No. Type `y` or `yes` to approve, or append
-`!` to the shortcut to skip the question: `D1! 10`, `S! demo.pl`, `Q!`.
+`!` to the shortcut to skip the question: `DD! 10`, `S! demo.pl`, `Q!`.
 New values do not ask; replacements do. Editors prepare changes before asking.
 Enter, No, Ctrl-D, and Esc in screen mode cancel. Ctrl-C interrupts.
 Piped input cannot confirm and never consumes a following line as an answer;
