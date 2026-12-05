@@ -3,6 +3,7 @@
 - [Home](Home)
 - [Installation](Installation)
 - [First session](First-session)
+- [Play the bundled demo games](Games)
 - [Editing and screen](Editing-and-screen)
 - [Files and EDIT](Files-and-EDIT)
 - [Environment and shell](Environment-and-shell)
