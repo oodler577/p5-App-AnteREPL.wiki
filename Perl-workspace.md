@@ -65,6 +65,28 @@ This prints `42`. `say` is enabled by default. Strict subs and refs are on;
 strict vars is off so workspace variables can be used without declarations.
 Pragmas and lexical imports are local to the evaluation in which they occur.
 
+## Load modules for the session
+
+With AUTO off, enter an unnumbered `use Net::SMTP;`. Later input and
+`RUN` can call the loaded module's methods. While AUTO is on, enter
+`EVAL use Net::SMTP;` to load it immediately.
+
+~~~perl
+use Net::SMTP;
+say Net::SMTP->can('new') ? "SMTP available" : "SMTP unavailable";
+~~~
+
+This checks for the constructor without opening a connection. Ordinary
+imports into the workspace package also persist. For example, after
+`use Scalar::Util qw(looks_like_number);`, you can call `looks_like_number(42)` in later input or
+from RUN. RESET creates a fresh workspace package. Repeat the import if you
+need that unqualified function in the new workspace. Modules themselves
+remain loaded in the Perl process.
+
+LIST and SAVE work with numbered source. Put `10 use Net::SMTP;` in
+the program before the code that needs it so the saved program can load the
+dependency in a fresh session.
+
 ## Define a multiline structure
 
 Enter:
