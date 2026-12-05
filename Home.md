@@ -33,6 +33,7 @@ in its own notebook. See [screen resizing, explained simply](Editing-and-screen)
 ## Choose a task
 
 - [Write and run your first program](First-session)
+- [Play the bundled demo games](Games)
 - [Use AUTO, edit LIST output, and navigate the screen](Editing-and-screen)
 - [Load a .pl, use your editor, and save your work](Files-and-EDIT)
 - [Inspect, edit, and reload environment variables](Environment-and-shell)
