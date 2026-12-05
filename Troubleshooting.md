@@ -33,7 +33,7 @@ They stay outside editable VRAM and remain visible after CLS.
 
 Q asks for confirmation; Q! exits without asking. QUIT protects unsaved source,
 and QUIT! discards it. Ctrl-D exits when AUTO is off and the stored source is
-saved. Each interactive exit prints `Thank, we hope something good happens to
+saved. Each interactive exit prints `Thank you, i hope something good happens to
 you today!` on its own line after restoring the terminal. Batch output has no
 farewell.
 

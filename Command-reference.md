@@ -56,6 +56,7 @@ packages and forward declarations without a body. See
 |---|---|
 | `LIST` | All stored source, with aligned number column |
 | `LIST 10` | One line |
+| `L,` / `L, 10-50` | List the whole program or the given range |
 | `LIST 10-50` | Inclusive range |
 | `LIST 10-` / `LIST -50` | Open-ended range |
 | `LIST10-50` | Compact range spelling |
@@ -126,7 +127,7 @@ unchanged. Values never undergo shell expansion. See
 | `Q` / `Q!` | Ask to quit / quit without asking, including in plain mode |
 | Ctrl-D | End AUTO and cancel unfinished input; otherwise exit if source saved |
 
-Interactive exits print `Thank, we hope something good happens to you today!`
+Interactive exits print `Thank you, i hope something good happens to you today!`
 on its own line. Screen mode first restores the original terminal display and
 default cursor style. Batch output omits the farewell.
 

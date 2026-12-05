@@ -40,7 +40,7 @@ are unchanged. Arguments keep their full-command meaning.
 | D / D1 | DUMP / DEL (DELETE) |
 | E / E1 / E2 | EVAL / EDIT / EXPORT |
 | F / H / I | FUNCTIONS / HELP / IMPORT |
-| L / L1 | LIST / LOAD |
+| L or L, / L1 | LIST / LOAD |
 | L2 / L3 | LIST SLOW / LIST PAUSE |
 | N / P / Q | NEW (CLEAR) / PEEK / QUIT (EXIT) |
 | R / R1 | RUN / RENUM (REORDER) |

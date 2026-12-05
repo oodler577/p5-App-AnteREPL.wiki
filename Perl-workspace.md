@@ -113,6 +113,13 @@ your terminal reports it distinctly; Ctrl-N performs the same edit. Move up,
 split or edit rows, close the braces, then press Enter to run the complete
 group. See [screen keys](Editing-and-screen) for terminal compatibility.
 
+## Choose the Perl version
+
+Start AnteREPL with the Perl interpreter you want to use. AnteREPL requires
+Perl 5.16 or newer. Enter `say $^V` to see the running version. In RUN or EVAL,
+`use v5.10;` checks the minimum version and selects features for that code.
+RUN treats a stored shebang as a comment.
+
 ## EVAL versus Perl eval
 
 The AnteREPL command must be uppercase `EVAL`. Lowercase `eval` remains Perl's

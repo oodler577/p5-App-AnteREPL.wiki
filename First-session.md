@@ -79,7 +79,7 @@ QUIT
 ```
 
 The REPL restores the terminal and prints:
-`Thank, we hope something good happens to you today!`
+`Thank you, i hope something good happens to you today!`
 
 Next time:
 
