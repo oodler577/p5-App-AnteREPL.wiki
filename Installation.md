@@ -8,7 +8,7 @@ and module are named **App::AnteREPL**.
 With Perl 5.16 or newer and cpanminus available:
 
 ```sh
-cpanm ./App-AnteREPL-0.01.tar.gz
+cpanm ./App-AnteREPL-0.02.tar.gz
 anterepl
 ```
 
