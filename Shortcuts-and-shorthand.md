@@ -25,6 +25,19 @@ For literal Perl beginning with a reserved tag, type EVAL instead:
 `EVAL s /old/new/` or `EVAL ar "argument"`. Bare Perl keywords and existing
 workspace functions retain their meaning. No persistent mode switch is involved.
 
+## Function power shorthand (0.04)
+
+```text
+E s square return shift ** 2
+say square 7
+```
+
+The result is 49. This exact conference regression is tested in both the
+library and interactive terminal. For a lone decimal power expression
+the function shorthand adds `shift()`, with or without `return`.
+Complex bodies, literal EVAL, and numbered Perl keep native parsing;
+use `shift()` explicitly in those cases.
+
 ## Command shortcuts
 
 Shortcuts are exact and uppercase. Repeated letters or digits distinguish
