@@ -2,8 +2,10 @@
 
 **App::AnteREPL** installs **`anterepl`**. It combines real Perl with the useful
 parts of a BASIC prompt: type a statement to run it, store a program by line
-number, list it, edit it, and run it again. The banner is
-`*** PERL ANTE REPL V0.1 ***`.
+number, list it, edit it, and run it again. The author finds AnteREPL useful
+for short scripts, learning Perl and exploratory troubleshooting. In 0.05 the
+banner displays the distribution version and abbreviated build Git SHA,
+and the right side of the top border shows the screen occupancy percentage.
 
 Start with [Installation](Installation), then follow the
 [first-session walkthrough](First-session). You do not need to know C64 BASIC.

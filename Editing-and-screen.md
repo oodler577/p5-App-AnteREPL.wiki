@@ -6,6 +6,12 @@ and two rows; a command legend uses the bottom row. There is no extra work area 
 above it or off to the right. Output at the bottom scrolls old rows away.
 Long lines wrap; the wrapped pieces still make one line of Perl.
 
+The upper-right VRAM percentage measures stored character positions
+(including spaces) divided by the active screen capacity. STATUS reports
+counts, dimensions and recovery availability. The inactive resize bank
+and screen chrome are excluded. CLS resets the counter. The game display
+retains a static VRAM label for efficient rendering.
+
 The legend stays outside VRAM. Type a highlighted label and press Enter:
 `H` opens HELP, `L` lists the program, `Q` asks to quit. These are command
 spellings, not Ctrl-key bindings. HELP has the complete list. Narrow windows

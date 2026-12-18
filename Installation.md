@@ -8,11 +8,11 @@ and module are named **App::AnteREPL**.
 With Perl 5.16 or newer and cpanminus available:
 
 ```sh
-cpanm ./App-AnteREPL-0.02.tar.gz
+cpanm https://raw.githubusercontent.com/oodler577/p5-App-AnteREPL/main/releases/App-AnteREPL-0.05.tar.gz
 anterepl
 ```
 
-Use the archive path for the release you downloaded. You can also unpack it
+Alternatively, use the local archive path for the release you downloaded. You can also unpack it
 and use the standard installer:
 
 ```sh
